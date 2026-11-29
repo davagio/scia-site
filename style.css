@@ -255,6 +255,50 @@ footer a:hover { color: var(--ink); }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spin 6s linear infinite; }
 @keyframes spin { to { --spin: 360deg; } }
 
+/* Pagine dei documenti: costellazione accanto al titolo, che si traccia all'apertura. */
+main.prose { position: relative; }
+.motion .prose > h1, .motion .prose > .lead, .motion .prose > .date:nth-child(-n+4) { opacity: 0; animation: rise .9s var(--ease) forwards; }
+.motion .prose > .lead { animation-delay: .12s; }
+.motion .prose > .date:nth-child(-n+4) { animation-delay: .22s; }
+.page-figure { position: absolute; top: 40px; right: -250px; width: 210px; height: 210px; overflow: visible; pointer-events: none; }
+.page-figure .field { fill: rgba(255, 255, 255, .4); }
+.page-figure line { stroke: rgba(255, 255, 255, .6); stroke-width: .7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+                    animation: trace 1.2s var(--ease) forwards; }
+.page-figure .star { opacity: 0; transform-box: fill-box; transform-origin: center;
+                     animation: light .7s var(--ease) forwards, twinkle 4s ease-in-out infinite; }
+@media (max-width: 1240px) {
+  .page-figure { right: 0; top: -38px; width: 120px; height: 120px; opacity: .85; }
+  .motion .prose > h1 { padding-right: 130px; }
+}
+
+/* Il filo di lettura: una stella per sezione, che si accende quando la si raggiunge; il filo si riempie mentre si legge. */
+.thread::before, .thread::after { content: ""; position: absolute; left: -3px; width: 1px; top: var(--thread-top, 0); height: var(--thread-height, 0);
+                                  pointer-events: none; }
+.thread::before { background: var(--line); }
+.thread::after { background: linear-gradient(var(--star), rgba(243, 213, 138, .35)); transform-origin: top; transform: scaleY(var(--read, 0));
+                 box-shadow: 0 0 6px var(--glow); }
+.thread h2 { position: relative; }
+.thread h2::before { content: ""; position: absolute; left: -46px; top: .5em; width: 7px; height: 7px; margin-left: 20px; border-radius: 50%;
+                     background: var(--bg); border: 1px solid rgba(255, 255, 255, .35); z-index: 1;
+                     transition: background-color .5s var(--ease), border-color .5s, box-shadow .5s, transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.thread h2.reached::before { background: var(--star); border-color: var(--star); transform: scale(1.35);
+                             box-shadow: 0 0 6px var(--glow), 0 0 14px var(--glow); }
+.terms.thread h2::before { top: .45em; }
+.toc a { transition: color .3s; }
+.toc a.current { color: var(--ink); font-weight: 600; }
+
+/* Barra di lettura sotto la testata, come una scia. */
+.reading { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform-origin: left; transform: scaleX(0);
+           background: linear-gradient(90deg, transparent, var(--accent) 40%, var(--star)); pointer-events: none; }
+
+/* Contatti: la busta si apre al passaggio del puntatore. */
+.motion .button svg path { transition: transform .35s var(--ease); transform-box: fill-box; transform-origin: top; }
+.motion .button:hover svg path { transform: translateY(1.5px) scaleY(.6); }
+.motion .contact-page dl > * { opacity: 0; animation: rise .8s var(--ease) forwards; }
+.motion .contact-page dl > :nth-child(n+3) { animation-delay: .45s; }
+.motion .contact-page dl > :nth-child(-n+2) { animation-delay: .35s; }
+.motion .contact-page dl > :nth-child(n+5) { animation-delay: .55s; }
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding-top: 32px; }
   .hero-figure { max-width: 300px; grid-row: 1; }
@@ -262,6 +306,10 @@ footer a:hover { color: var(--ink); }
   .steps, .features, .plans { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; }
   .top nav a { padding: 8px 8px; }
+  .page-figure { width: 70px; height: 70px; top: -14px; }
+  .motion .prose > h1 { padding-right: 76px; }
+  .thread::before, .thread::after { left: 9px; }
+  .thread h2::before { left: -34px; width: 6px; height: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,4 +319,6 @@ footer a:hover { color: var(--ink); }
   .button { transition: none; }
   .art * { animation: none !important; }
   .art-figure .trail { stroke-dashoffset: 0; }
+  .page-figure line { animation: none; stroke-dashoffset: 0; }
+  .page-figure .star { animation: none; opacity: 1; }
 }

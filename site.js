@@ -170,7 +170,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     targets.forEach(function (node) {
-      if (node.closest('.hero')) return;
+      if (node.closest('.hero') || node.matches('h1, .lead, .date, .page-figure')) return;
       var siblings = node.parentNode.children, n = Array.prototype.indexOf.call(siblings, node);
       if (node.matches('.steps li, .features li, .plan')) node.style.setProperty('--d', (n % 3) * 110 + 'ms');
       node.classList.add('reveal');
@@ -179,6 +179,72 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () { decorate(); heroDemo(); reveal(); });
+
+  // ——— Pagine dei documenti: una costellazione accanto al titolo, il filo di lettura con una stella per sezione. ———
+  var PAGE_FIGURE = { terms: 1, privacy: 0, credits: 3, contact: 4 };
+
+  function pageFigure() {
+    var main = document.querySelector('main.prose');
+    var title = main && main.querySelector('h1');
+    if (!title || calm) return;
+    var page = (location.pathname.split('/').pop() || '').replace('.html', '');
+    var data = FIGURES[PAGE_FIGURE[page] != null ? PAGE_FIGURE[page] : 0];
+    var svg = el('svg', { 'class': 'page-figure', viewBox: '0 0 100 100', 'aria-hidden': 'true' });
+    function px(v) { return 8 + v * 84; }
+    data.f.forEach(function (s) { el('circle', { 'class': 'field', cx: px(s[0]), cy: px(s[1]), r: Math.max(.5, 1.4 - s[2] * .18) }, svg); });
+    data.l.forEach(function (pair, n) {
+      var a = data.s[pair[0]], b = data.s[pair[1]];
+      el('line', { x1: px(a[0]), y1: px(a[1]), x2: px(b[0]), y2: px(b[1]), pathLength: 1, style: 'animation-delay:' + (.5 + n * .22) + 's' }, svg);
+    });
+    data.o.forEach(function (i, n) {
+      var s = data.s[i];
+      el('circle', { 'class': 'star', cx: px(s[0]), cy: px(s[1]), r: Math.max(1.4, 3.4 - s[2] * .45), fill: starColor(s[3]),
+                     style: 'animation-delay:' + (.35 + n * .22) + 's,' + (1.6 + n * .5) + 's' }, svg);
+    });
+    main.insertBefore(svg, main.firstChild);
+  }
+
+  function readingThread() {
+    var main = document.querySelector('main.prose');
+    if (!main || calm || !('IntersectionObserver' in window)) return;
+    var heads = main.querySelectorAll('h2');
+    if (heads.length < 3) return;
+    main.classList.add('thread');
+    var bar = document.createElement('span');
+    bar.className = 'reading';
+    var top = document.querySelector('.top');
+    if (top) top.appendChild(bar);
+    var links = {};
+    main.querySelectorAll('.toc a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+
+    // Il filo si riempie fino al punto letto; le stelle delle sezioni passate restano accese.
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var box = main.getBoundingClientRect();
+      var line = window.innerHeight * .45;
+      var from = heads[0].offsetTop + 10, to = heads[heads.length - 1].offsetTop + 10;
+      main.style.setProperty('--thread-top', from + 'px');
+      main.style.setProperty('--thread-height', (to - from) + 'px');
+      var read = Math.max(0, Math.min(1, (line - box.top - from) / Math.max(1, to - from)));
+      main.style.setProperty('--read', read.toFixed(4));
+      var page = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (page > 0 ? Math.min(1, window.scrollY / page) : 1) + ')';
+      var current = null;
+      heads.forEach(function (h) {
+        var reached = h.getBoundingClientRect().top < line;
+        h.classList.toggle('reached', reached);
+        if (reached) current = h;
+      });
+      for (var id in links) links[id].classList.toggle('current', !!current && current.id === id);
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { pageFigure(); readingThread(); });
 
   // Il cielo: stelle fisse di grandezza e luce diverse; scintillano piano, ferme con «Riduci movimento».
   document.addEventListener('DOMContentLoaded', function () {
