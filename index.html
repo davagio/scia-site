@@ -1,47 +1,65 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en" data-it="it/index.html">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scia – Come funziona</title>
-<meta name="description" content="Scia, il diario fotografico che accende una costellazione vera, un ricordo al giorno.">
-<meta name="theme-color" content="#f7f6fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100e26" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scia – A photo journal in the stars</title>
+<meta name="description" content="Scia, the photo journal that lights up a real constellation, one memory a day.">
+<meta name="theme-color" content="#0d0b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23100e26'/%3E%3Cpath d='M8 3l1.2 3.6H13l-3 2.2 1.1 3.6L8 10.2 4.9 12.4 6 8.8 3 6.6h3.8z' fill='%23f3d58a'/%3E%3C/svg%3E">
-<link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="canonical" href="https://davagio.github.io/scia-site/index.html">
+<link rel="alternate" hreflang="en" href="https://davagio.github.io/scia-site/index.html">
+<link rel="alternate" hreflang="it" href="https://davagio.github.io/scia-site/it/index.html">
+<link rel="alternate" hreflang="x-default" href="https://davagio.github.io/scia-site/index.html">
 <link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 44 27" aria-hidden="true"><line x1="3" y1="7" x2="12" y2="21"/><line x1="12" y1="21" x2="22" y2="11"/><line x1="22" y1="11" x2="31" y2="23"/><line x1="31" y1="23" x2="41" y2="4"/><circle cx="3" cy="7" r="1.9"/><circle cx="12" cy="21" r="2.4"/><circle cx="22" cy="11" r="2.1"/><circle cx="31" cy="23" r="2.2"/><circle cx="41" cy="4" r="1.7"/></svg>Scia</a><nav aria-label="Scia"><a href="terms.html">Termini d'uso</a><a href="privacy.html">Privacy</a><a href="credits.html">Riconoscimenti</a><a href="index-en.html" hreflang="en" lang="en">English</a></nav></header>
-<main>
-<h1>Scia</h1>
-<p class="lead">Scia è un diario fotografico per iPhone. Ogni giorno in cui salvi un ricordo accende una stella di una costellazione vera: giorno dopo giorno la figura si completa e ne comincia un'altra.</p>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="sky" aria-hidden="true"></canvas>
+<header class="top"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 44 27" aria-hidden="true"><line x1="3" y1="7" x2="12" y2="21"/><line x1="12" y1="21" x2="22" y2="11"/><line x1="22" y1="11" x2="31" y2="23"/><line x1="31" y1="23" x2="41" y2="4"/><circle cx="3" cy="7" r="1.9"/><circle cx="12" cy="21" r="2.4"/><circle cx="22" cy="11" r="2.1"/><circle cx="31" cy="23" r="2.2"/><circle cx="41" cy="4" r="1.7"/></svg>Scia</a><nav aria-label="Scia"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html">Acknowledgements</a><a href="contact.html">Contact</a><a class="lang" href="it/index.html" hreflang="it" lang="it">Italiano</a></nav></div></header>
+<main id="main">
+<section class="hero">
+<div>
+<h1>One memory a day.<br>A real constellation.</h1>
+<p class="lead">Scia is a photo journal for iPhone. Every day you save a memory lights a star in a real constellation: day after day the figure fills in, then a new one begins.</p>
+<div class="actions"><a class="button primary" href="#how">How it works</a><a class="button secondary" href="privacy.html">Your privacy</a></div>
+</div>
+<svg class="hero-figure" viewBox="0 0 100 100" role="img" aria-labelledby="fig-title"><title id="fig-title">Cassiopeia, with its five stars lighting up one after another</title><circle class="dim" cx="18" cy="18" r="0.5"/><circle class="dim" cx="40" cy="22" r="0.7"/><circle class="dim" cx="62" cy="14" r="0.45"/><circle class="dim" cx="84" cy="52" r="0.6"/><circle class="dim" cx="14" cy="86" r="0.5"/><circle class="dim" cx="46" cy="90" r="0.65"/><circle class="dim" cx="88" cy="88" r="0.45"/><circle class="dim" cx="58" cy="60" r="0.4"/><circle class="dim" cx="30" cy="46" r="0.4"/><circle class="dim" cx="76" cy="36" r="0.5"/><line class="link" pathLength="1" x1="8" y1="40" x2="28" y2="70" style="animation-delay:0.35s"/><line class="link" pathLength="1" x1="28" y1="70" x2="50" y2="45" style="animation-delay:0.67s"/><line class="link" pathLength="1" x1="50" y1="45" x2="72" y2="74" style="animation-delay:0.99s"/><line class="link" pathLength="1" x1="72" y1="74" x2="92" y2="27" style="animation-delay:1.31s"/><circle class="star" cx="8" cy="40" r="2.0" style="animation-delay:0.20s,0.90s"/><circle class="star" cx="28" cy="70" r="2.6" style="animation-delay:0.52s,1.82s"/><circle class="star" cx="50" cy="45" r="2.3" style="animation-delay:0.84s,2.74s"/><circle class="star" cx="72" cy="74" r="2.4" style="animation-delay:1.16s,3.66s"/><circle class="star" cx="92" cy="27" r="1.8" style="animation-delay:1.48s,4.58s"/></svg>
+</section>
 
-<h2>Come funziona</h2>
+<h2 id="how">How it works</h2>
+<ol class="steps">
+<li><h3>Save a memory</h3><p>A photo, a title and an emotion, plus a few lines if you like.</p></li>
+<li><h3>A star lights up</h3><p>A memory from the same day lights the next star. There are no deadlines.</p></li>
+<li><h3>The figure is complete</h3><p>When every star is lit, the constellation joins your Milky Way and the next one begins.</p></li>
+</ol>
+
+<h2>Inside Scia</h2>
 <ul class="features">
-<li><strong>Un ricordo al giorno.</strong> Una foto, un titolo, un'emozione e, se vuoi, qualche riga. Si salvano tutti i ricordi che vuoi; la stella si accende solo con un ricordo del giorno stesso.</li>
-<li><strong>Costellazioni vere.</strong> Le figure usano le posizioni, la luminosità e i colori delle stelle reali. Non ci sono scadenze: una figura resta in corso finché non è completa.</li>
-<li><strong>Legende.</strong> Ogni costellazione ha una storia in tre capitoli, che si leggono accendendo la figura.</li>
-<li><strong>La lettera del mese.</strong> Alla fine di ogni mese Scia scrive una lettera sui tuoi ricordi. Il testo si genera sul dispositivo con Apple Intelligence, dove disponibile.</li>
-<li><strong>Capsule del tempo.</strong> Un ricordo che si apre in una data futura.</li>
-<li><strong>Album e album condivisi.</strong> Gli album raccolgono ricordi con una costellazione propria. Un album condiviso si accende insieme a un massimo di tre persone invitate.</li>
-<li><strong>Widget, Siri e Comandi.</strong> Per vedere il cielo dalla schermata Home e aggiungere un ricordo al volo.</li>
+<li><h3>Real stars</h3><p>Every figure uses the positions, brightness and colors of real stars, from public astronomical catalogs.</p></li>
+<li><h3>Legends</h3><p>Each constellation has a story in three chapters, unlocked as the figure lights up.</p></li>
+<li><h3>The monthly letter</h3><p>At the end of each month, a letter about your memories, written on device with Apple Intelligence where available.</p></li>
+<li><h3>Time capsules</h3><p>A memory that opens on a date in the future.</p></li>
+<li><h3>Albums and shared albums</h3><p>Albums have a constellation of their own. A shared album lights up together, with up to three people including you.</p></li>
+<li><h3>Widgets, Siri and Shortcuts</h3><p>Your sky on the Home Screen, memories in Spotlight, and a new memory from the Share menu.</p></li>
 </ul>
 
-<h2>Gratis e Scia Stellare</h2>
-<p>Con il piano gratuito puoi salvare ricordi senza limiti, completare le piccole costellazioni, vedere il cielo dei mesi, leggere il primo capitolo di ogni legenda e la lettera breve, e usare i widget. Scia Stellare, un abbonamento facoltativo gestito da Apple, aggiunge album, album condivisi, figure grandi, tutte le legende, la lettera completa, il riepilogo dell'anno e i temi.</p>
+<h2>Free and Scia Stellare</h2>
+<div class="plans">
+<section class="plan"><h3>Free</h3><ul><li>Unlimited memories</li><li>The small constellations</li><li>The real star behind every star you light</li><li>The monthly sky and the first chapter of every legend</li><li>The short monthly letter and widgets</li></ul></section>
+<section class="plan stellare"><h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.7 4.6 4.8.2-3.8 3 1.3 4.7L8 11.3l-4 2.7 1.3-4.7-3.8-3 4.8-.2z"/></svg>Scia Stellare</h3><ul><li>Albums and shared albums</li><li>Large constellations and every legend chapter</li><li>The full letter and the year in review</li><li>Themes and the names of every star</li></ul></section>
+</div>
+<p class="muted">Scia Stellare is an optional subscription sold and managed by Apple. The price is shown in the app before purchase.</p>
 
-<h2>I tuoi dati</h2>
-<p>Scia non ha server, non mostra pubblicità e non usa tracciamento. I ricordi restano sul tuo iPhone e, se lo scegli, nel tuo iCloud. Trovi tutti i dettagli nell'<a href="privacy.html">informativa sulla privacy</a>.</p>
+<h2>Your memories stay yours</h2>
+<p>Scia has no servers, shows no ads and does not track you. Your memories stay on your iPhone and, if you choose, in your iCloud. Details are in the <a href="privacy.html">privacy policy</a>.</p>
 
-<h2>Documenti</h2>
-<ul>
-<li><a href="terms.html">Termini d'uso</a></li>
-<li><a href="privacy.html">Informativa sulla privacy</a></li>
-<li><a href="credits.html">Riconoscimenti e licenze</a></li>
-<li><a href="constellations.json">Dati delle costellazioni</a> (CC BY-SA 4.0)</li>
-</ul>
+<section class="contact" aria-labelledby="contact-title">
+<div><h2 id="contact-title">Contact</h2><p>Questions, feedback or a problem with the app? Every message is read.</p></div>
+<a class="button primary" href="contact.html" data-mail="bW9jLmxpYW1nQHl2b2lnb3puYXZhZA=="><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Write an email</a>
+</section>
 </main>
-<footer><div class="in"><a href="index.html">Scia</a><a href="terms.html">Termini d'uso</a><a href="privacy.html">Privacy</a><a href="credits.html">Riconoscimenti</a><span>Per domande puoi usare i contatti indicati nella scheda dell’app sull’App Store.</span></div></footer>
+<footer><div class="in"><nav aria-label="Documents"><a href="index.html">Scia</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html">Acknowledgements</a><a href="contact.html">Contact</a></nav><span>© 2026 Scia</span></div></footer>
 </body>
 </html>
