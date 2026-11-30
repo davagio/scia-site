@@ -1,16 +1,7 @@
 // Sito di Scia: lingua e cielo di fondo. Nessun tracciamento, nessuna richiesta esterna.
 (function () {
   var root = document.documentElement;
-  var KEY = 'scia-lang';
-  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function store(value) { try { localStorage.setItem(KEY, value); } catch (e) {} }
-
-  // Prima visita da un browser in italiano: si apre la stessa pagina in italiano. Una scelta fatta resta.
-  var alt = root.getAttribute('data-it');
-  if (root.lang === 'en' && alt && !stored()) {
-    var langs = navigator.languages || [navigator.language || ''];
-    if ((langs[0] || '').toLowerCase().indexOf('it') === 0) { location.replace(alt + location.hash); return; }
-  }
+  // Lingua: si parte sempre dalla pagina aperta (l'inglese alla radice); si cambia con EN / IT in alto a destra.
 
   // L'indirizzo dell'assistenza non sta scritto nella pagina: il pulsante lo compone solo nel browser.
   document.addEventListener('DOMContentLoaded', function () {
@@ -20,11 +11,6 @@
         link.href = 'mailto:' + address + '?subject=Scia';
       } catch (e) {}
     });
-  });
-
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest && event.target.closest('a[hreflang]');
-    if (link) store(link.getAttribute('hreflang'));
   });
 
   // ——— Movimento della home (solo con il movimento attivo; senza script o con «Riduci movimento» resta tutto fermo e visibile). ———

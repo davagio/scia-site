@@ -61,7 +61,17 @@ a:hover { color: var(--ink); }
 .top nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 10px; }
 .top nav a:hover { color: var(--ink); background: var(--surface); }
 .top nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-.top nav .lang { border: 1px solid var(--line); margin-left: 6px; }
+
+/* Lingua: EN / IT in alto a destra, sulla stessa riga del nome dell'app; la lingua attiva è piena. */
+.lang-switch { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+               order: 3; margin-left: 4px; }
+.lang-switch a { min-width: 44px; min-height: 36px; display: grid; place-items: center; padding: 0 12px; border-radius: 999px;
+                 font: 600 .8rem/1 var(--sans); letter-spacing: .04em; color: var(--muted); text-decoration: none;
+                 transition: background-color .25s var(--ease), color .25s; }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+.top .brand { order: 1; }
+.top nav { order: 2; margin-left: auto; }
 
 /* Impaginazione */
 main { max-width: var(--wide); margin: 0 auto; padding: 0 20px 72px; }
@@ -306,6 +316,9 @@ main.prose { position: relative; }
   .steps, .features, .plans { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; }
   .top nav a { padding: 8px 8px; }
+  /* Sul telefono: nome e lingua sulla prima riga, il menu sotto. */
+  .top nav { order: 4; width: 100%; margin-left: 0; }
+  .lang-switch { margin-left: auto; }
   .page-figure { width: 70px; height: 70px; top: -14px; }
   .motion .prose > h1 { padding-right: 76px; }
   .thread::before, .thread::after { left: 9px; }
