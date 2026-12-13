@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scia – Acknowledgements</title>
-<meta name="description" content="Scia, the photo journal that lights up a real constellation, one memory a day.">
+<meta name="description" content="Scia, the photo memory app that lights up a real constellation, one memory a day.">
 <meta name="theme-color" content="#0d0b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23100e26'/%3E%3Cpath d='M8 3l1.2 3.6H13l-3 2.2 1.1 3.6L8 10.2 4.9 12.4 6 8.8 3 6.6h3.8z' fill='%23f3d58a'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://davagio.github.io/scia-site/credits.html">
@@ -20,10 +22,10 @@
 <header class="top"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 44 27" aria-hidden="true"><line x1="3" y1="7" x2="12" y2="21"/><line x1="12" y1="21" x2="22" y2="11"/><line x1="22" y1="11" x2="31" y2="23"/><line x1="31" y1="23" x2="41" y2="4"/><circle cx="3" cy="7" r="1.9"/><circle cx="12" cy="21" r="2.4"/><circle cx="22" cy="11" r="2.1"/><circle cx="31" cy="23" r="2.2"/><circle cx="41" cy="4" r="1.7"/></svg>Scia</a><div class="lang-switch" role="group" aria-label="Language"><a href="credits.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="it/credits.html" hreflang="it" lang="it">IT</a></div><nav aria-label="Scia"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html" aria-current="page">Acknowledgements</a><a href="contact.html">Contact</a></nav></div></header>
 <main id="main" class="prose">
 <h1>Acknowledgements and licenses</h1>
-<p class="lead">Scia's constellations use public astronomical data. This page lists the sources and their licenses.</p>
+<p class="lead">Scia's constellations and sky map use public astronomical data and images. This page lists the sources and their licenses.</p>
 <h2>Stars</h2>
 <p><a href="https://codeberg.org/astronexus/hyg">HYG Database v4.4</a> by David Nash (astronexus.com), licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> (CC BY-SA 4.0). Star positions, brightness, colors, distances and names. HYG combines the Hipparcos, Yale Bright Star and Gliese catalogs.</p>
-<p><strong>Changes:</strong> Scia keeps the naked-eye stars, projects them for each figure (stereographic projection, north up) and fits the coordinates into a square. The derived data is shared under the same license: <a href="constellations.json">constellations.json</a> (it can also be exported from the app, in Scia › Acknowledgements).</p>
+<p><strong>Changes:</strong> Scia keeps the naked-eye stars, projects them for each figure (stereographic projection, north up) and fits the coordinates into a square. The derived data is shared under the same license: <a href="constellations.json">constellations.json</a> (it can also be exported from the app, in Scia › Acknowledgements). For the “In your sky” map Scia uses the naked-eye stars (up to magnitude 6.5) with their coordinates: <a href="skychart.json">skychart.json</a>.</p>
 <h2>Constellation lines</h2>
 <p><a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, © 2015 Olaf Frohn, BSD 3-Clause License. The lines come from the International Astronomical Union (IAU) constellation charts, adapted by Olaf Frohn. Full license text:</p>
 <pre>Copyright (c) 2015, Olaf Frohn
@@ -38,9 +40,17 @@ Redistribution and use in source and binary forms, with or without modification,
 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+<h2>Deep sky</h2>
+<p><a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> by Mattia Verga, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Scia keeps the Messier catalog and the best-known NGC objects; the derived data is shared under the same license: <a href="skydeep.json">skydeep.json</a>.</p>
+<h2>Sky images</h2>
+<p>Milky Way: <a href="https://www.eso.org/public/images/eso0932a/">panorama by ESO/S. Brunier</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: resized, with stars and planets removed.</p>
+<p>Moon: <a href="https://svs.gsfc.nasa.gov/4720/">CGI Moon Kit</a> from NASA&#x27;s Scientific Visualization Studio, surface and relief from the images and the altimeter of the Lunar Reconnaissance Orbiter.</p>
+<p>Planets: surfaces by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, derived from NASA data and resized.</p>
+<p>Deep sky: photos by <a href="https://esahubble.org/copyright/">ESA/Hubble</a>, ESO and NOIRLab, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Authors are listed under each photo.</p>
+<p>Names on the Moon: <a href="https://planetarynames.wr.usgs.gov/">Gazetteer of Planetary Nomenclature</a> (IAU/USGS), names and positions of seas, mountains and craters.</p>
 <h2>Star names</h2>
 <p>Proper names approved by the IAU Working Group on Star Names (WGSN), included in HYG.</p>
-<p class="date">Last updated: November 23, 2026</p>
+<p class="date">Last updated: December 13, 2026</p>
 </main>
 <footer><div class="in"><nav aria-label="Documents"><a href="index.html">Scia</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html" aria-current="page">Acknowledgements</a><a href="contact.html">Contact</a></nav><span>© 2026 Scia</span></div></footer>
 </body>

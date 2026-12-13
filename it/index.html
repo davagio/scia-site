@@ -2,9 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scia – Un diario fotografico tra le stelle</title>
-<meta name="description" content="Scia, il diario fotografico che accende una costellazione vera, un ricordo al giorno.">
+<title>Scia – I tuoi ricordi tra le stelle</title>
+<meta name="description" content="Scia, l'app di ricordi fotografici che accende una costellazione vera, un ricordo al giorno.">
 <meta name="theme-color" content="#0d0b22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23100e26'/%3E%3Cpath d='M8 3l1.2 3.6H13l-3 2.2 1.1 3.6L8 10.2 4.9 12.4 6 8.8 3 6.6h3.8z' fill='%23f3d58a'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://davagio.github.io/scia-site/it/index.html">
@@ -22,7 +24,7 @@
 <section class="hero">
 <div>
 <h1>Un ricordo al giorno.<br>Una costellazione vera.</h1>
-<p class="lead">Scia è un diario fotografico per iPhone. Ogni giorno in cui salvi un ricordo accende una stella di una costellazione vera: giorno dopo giorno la figura si completa, poi ne comincia un'altra.</p>
+<p class="lead">Scia è un'app di ricordi fotografici per iPhone. Ogni giorno in cui salvi un ricordo accende una stella di una costellazione vera: giorno dopo giorno la figura si completa, poi ne comincia un'altra.</p>
 <div class="actions"><a class="button primary" href="#how">Come funziona</a><a class="button secondary" href="privacy.html">La tua privacy</a></div>
 </div>
 <svg class="hero-figure" viewBox="0 0 100 100" role="img" aria-labelledby="fig-title"><title id="fig-title">Cassiopea, con le sue cinque stelle che si accendono una dopo l'altra</title><circle class="dim" cx="18" cy="18" r="0.5"/><circle class="dim" cx="40" cy="22" r="0.7"/><circle class="dim" cx="62" cy="14" r="0.45"/><circle class="dim" cx="84" cy="52" r="0.6"/><circle class="dim" cx="14" cy="86" r="0.5"/><circle class="dim" cx="46" cy="90" r="0.65"/><circle class="dim" cx="88" cy="88" r="0.45"/><circle class="dim" cx="58" cy="60" r="0.4"/><circle class="dim" cx="30" cy="46" r="0.4"/><circle class="dim" cx="76" cy="36" r="0.5"/><line class="link" pathLength="1" x1="8" y1="40" x2="28" y2="70" style="animation-delay:0.35s"/><line class="link" pathLength="1" x1="28" y1="70" x2="50" y2="45" style="animation-delay:0.67s"/><line class="link" pathLength="1" x1="50" y1="45" x2="72" y2="74" style="animation-delay:0.99s"/><line class="link" pathLength="1" x1="72" y1="74" x2="92" y2="27" style="animation-delay:1.31s"/><circle class="star" cx="8" cy="40" r="2.0" style="animation-delay:0.20s,0.90s"/><circle class="star" cx="28" cy="70" r="2.6" style="animation-delay:0.52s,1.82s"/><circle class="star" cx="50" cy="45" r="2.3" style="animation-delay:0.84s,2.74s"/><circle class="star" cx="72" cy="74" r="2.4" style="animation-delay:1.16s,3.66s"/><circle class="star" cx="92" cy="27" r="1.8" style="animation-delay:1.48s,4.58s"/></svg>
@@ -31,24 +33,25 @@
 <h2 id="how">Come funziona</h2>
 <ol class="steps">
 <li><h3>Salvi un ricordo</h3><p>Una foto, un titolo e un'emozione, più qualche riga se vuoi.</p></li>
-<li><h3>Si accende una stella</h3><p>Un ricordo dello stesso giorno accende la stella successiva. Non ci sono scadenze.</p></li>
-<li><h3>La figura è completa</h3><p>Quando tutte le stelle sono accese, la costellazione entra nella tua Via Lattea e comincia la prossima.</p></li>
+<li><h3>Si accende una stella</h3><p>Ogni ricordo accende una stella della costellazione, anche con una foto di un altro giorno. Non ci sono scadenze.</p></li>
+<li><h3>La figura è completa</h3><p>Quando tutte le stelle sono accese, la costellazione entra nella tua Via Lattea. Scegli la prossima e inizia un album nuovo.</p></li>
 </ol>
 
 <h2>Dentro Scia</h2>
 <ul class="features">
 <li><h3>Stelle vere</h3><p>Ogni figura usa posizioni, luminosità e colori delle stelle reali, da cataloghi astronomici pubblici.</p></li>
 <li><h3>Legende</h3><p>Ogni costellazione ha una storia in tre capitoli, che si leggono accendendo la figura.</p></li>
-<li><h3>La lettera del mese</h3><p>A fine mese, una lettera sui tuoi ricordi, scritta sul dispositivo con Apple Intelligence dove disponibile.</p></li>
-<li><h3>Capsule del tempo</h3><p>Un ricordo che si apre in una data futura.</p></li>
+<li><h3>La lettera dei ricordi</h3><p>Scegli sei ricordi: Scia legge cosa mostrano le foto e scrive cosa li unisce, sul dispositivo con Apple Intelligence dove disponibile.</p></li>
 <li><h3>Album e album condivisi</h3><p>Ogni album ha una costellazione propria. Un album condiviso si accende insieme, fino a tre persone te compreso.</p></li>
-<li><h3>Widget, Siri e Comandi</h3><p>Il tuo cielo nella schermata Home, i ricordi in Spotlight e un nuovo ricordo dal menu Condividi.</p></li>
+<li><h3>Il cielo vero</h3><p>Con Scia Stellare la mappa segue il telefono: stelle, pianeti, Luna al telescopio con i tuoi ricordi appuntati, cosa vedere stasera e il cielo del giorno di un ricordo.</p></li>
+<li><h3>Il filmato dei ricordi</h3><p>Scia monta le foto di un album in un filmato con la sua musica, da salvare, condividere o guardare sulla TV con AirPlay.</p></li>
+<li><h3>Widget, Siri e Comandi</h3><p>Le tue foto nella schermata Home e di blocco, anche di una sola emozione, i ricordi in Spotlight e un nuovo ricordo dal menu Condividi.</p></li>
 </ul>
 
 <h2>Gratis e Scia Stellare</h2>
 <div class="plans">
-<section class="plan"><h3>Gratis</h3><ul><li>Ricordi senza limiti</li><li>Le piccole costellazioni</li><li>La stella vera dietro ogni stella che accendi</li><li>Il cielo dei mesi e il primo capitolo di ogni legenda</li><li>La lettera breve e i widget</li></ul></section>
-<section class="plan stellare"><h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.7 4.6 4.8.2-3.8 3 1.3 4.7L8 11.3l-4 2.7 1.3-4.7-3.8-3 4.8-.2z"/></svg>Scia Stellare</h3><ul><li>Album e album condivisi</li><li>Le grandi costellazioni e tutti i capitoli delle legende</li><li>La lettera completa e il riepilogo dell'anno</li><li>I temi e i nomi di tutte le stelle</li></ul></section>
+<section class="plan"><h3>Gratis</h3><ul><li>Ricordi e album senza limiti</li><li>Le piccole costellazioni</li><li>Le legende complete, in tre capitoli</li><li>La stella vera dietro ogni stella che accendi</li><li>Il filmato dei ricordi e i widget</li></ul></section>
+<section class="plan stellare"><h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.7 4.6 4.8.2-3.8 3 1.3 4.7L8 11.3l-4 2.7 1.3-4.7-3.8-3 4.8-.2z"/></svg>Scia Stellare</h3><ul><li>Album condivisi, fino a tre persone</li><li>Le grandi costellazioni</li><li>Il cielo completo: mappa, telescopio, «Stasera»</li><li>La lettera dei ricordi e «Il tuo anno»</li><li>Il regista del filmato con Apple Intelligence</li><li>I temi degli album e i nomi di tutte le stelle</li></ul></section>
 </div>
 <p class="muted">Scia Stellare è un abbonamento facoltativo venduto e gestito da Apple. Il prezzo è indicato nell'app prima dell'acquisto.</p>
 
