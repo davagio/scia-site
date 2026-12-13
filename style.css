@@ -292,3 +292,6 @@ html:not(.js) .story-figure, html:not(.js) .phone, html:not(.js) .moon-figure, h
          display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(20, 18, 46, .85); cursor: pointer; }
 .pause:hover { background: #262252; }
 .pause svg { width: 16px; height: 16px; fill: var(--ink); }
+/* Il tasto di pausa non copre la didascalia del cielo né il piede. */
+@media (min-width: 761px) and (max-width: 1340px) { .hero-caption { padding-right: 48px; } }
+footer .in { padding-bottom: max(76px, env(safe-area-inset-bottom)); }
