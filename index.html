@@ -5,64 +5,104 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scia – Your memories in the stars</title>
-<meta name="description" content="Scia, the photo memory app that lights up a real constellation, one memory a day.">
-<meta name="theme-color" content="#0d0b22">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23100e26'/%3E%3Cpath d='M8 3l1.2 3.6H13l-3 2.2 1.1 3.6L8 10.2 4.9 12.4 6 8.8 3 6.6h3.8z' fill='%23f3d58a'/%3E%3C/svg%3E">
+<title>Scia, your memories in real stars</title>
+<meta name="description" content="A photo album for iPhone where every memory lights a star of a real constellation.">
+<meta name="theme-color" content="#0b0a1f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="canonical" href="https://davagio.github.io/scia-site/index.html">
 <link rel="alternate" hreflang="en" href="https://davagio.github.io/scia-site/index.html">
 <link rel="alternate" hreflang="it" href="https://davagio.github.io/scia-site/it/index.html">
 <link rel="alternate" hreflang="x-default" href="https://davagio.github.io/scia-site/index.html">
 <link rel="stylesheet" href="style.css">
 <script src="site.js"></script>
+<script src="home.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<canvas class="sky" aria-hidden="true"></canvas>
-<header class="top"><div class="in"><a class="brand" href="index.html"><svg viewBox="0 0 44 27" aria-hidden="true"><line x1="3" y1="7" x2="12" y2="21"/><line x1="12" y1="21" x2="22" y2="11"/><line x1="22" y1="11" x2="31" y2="23"/><line x1="31" y1="23" x2="41" y2="4"/><circle cx="3" cy="7" r="1.9"/><circle cx="12" cy="21" r="2.4"/><circle cx="22" cy="11" r="2.1"/><circle cx="31" cy="23" r="2.2"/><circle cx="41" cy="4" r="1.7"/></svg>Scia</a><div class="lang-switch" role="group" aria-label="Language"><a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="it/index.html" hreflang="it" lang="it">IT</a></div><nav aria-label="Scia"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html">Acknowledgements</a><a href="contact.html">Contact</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="index.html"><img src="icon.png" width="36" height="36" alt=""><span>Scia</span></a><nav aria-label="Scia"><a href="index.html#album">How it works</a><a href="index.html#night">The sky</a><a href="index.html#plans">Free and Stellare</a><a href="contact.html">Support</a></nav><div class="lang-switch" role="group" aria-label="Language"><a href="index.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="it/index.html" hreflang="it" lang="it">IT</a></div></div></header>
 <main id="main">
 <section class="hero">
-<div>
-<h1>One memory a day.<br>A real constellation.</h1>
-<p class="lead">Scia is a photo memory app for iPhone. Every day you save a memory lights a star in a real constellation: day after day the figure fills in, then a new one begins.</p>
-<div class="actions"><a class="button primary" href="#how">How it works</a><a class="button secondary" href="privacy.html">Your privacy</a></div>
+<canvas class="horizon" tabindex="0" role="img" aria-label="Map of the real sky. Drag or use the arrow keys to look around."></canvas>
+<div class="hero-in">
+<div class="hero-text">
+<h1>Every memory lights a real star.</h1>
+<p class="lead">Scia is a photo album for iPhone. You pick a constellation, add your photos and its stars light up, one per memory, just where they are up there.</p>
+<div class="actions"><a class="button primary" href="#album">Light one yourself</a><a class="button secondary" href="#night">See the sky of a day</a></div>
 </div>
-<svg class="hero-figure" viewBox="0 0 100 100" role="img" aria-labelledby="fig-title"><title id="fig-title">Cassiopeia, with its five stars lighting up one after another</title><circle class="dim" cx="18" cy="18" r="0.5"/><circle class="dim" cx="40" cy="22" r="0.7"/><circle class="dim" cx="62" cy="14" r="0.45"/><circle class="dim" cx="84" cy="52" r="0.6"/><circle class="dim" cx="14" cy="86" r="0.5"/><circle class="dim" cx="46" cy="90" r="0.65"/><circle class="dim" cx="88" cy="88" r="0.45"/><circle class="dim" cx="58" cy="60" r="0.4"/><circle class="dim" cx="30" cy="46" r="0.4"/><circle class="dim" cx="76" cy="36" r="0.5"/><line class="link" pathLength="1" x1="8" y1="40" x2="28" y2="70" style="animation-delay:0.35s"/><line class="link" pathLength="1" x1="28" y1="70" x2="50" y2="45" style="animation-delay:0.67s"/><line class="link" pathLength="1" x1="50" y1="45" x2="72" y2="74" style="animation-delay:0.99s"/><line class="link" pathLength="1" x1="72" y1="74" x2="92" y2="27" style="animation-delay:1.31s"/><circle class="star" cx="8" cy="40" r="2.0" style="animation-delay:0.20s,0.90s"/><circle class="star" cx="28" cy="70" r="2.6" style="animation-delay:0.52s,1.82s"/><circle class="star" cx="50" cy="45" r="2.3" style="animation-delay:0.84s,2.74s"/><circle class="star" cx="72" cy="74" r="2.4" style="animation-delay:1.16s,3.66s"/><circle class="star" cx="92" cy="27" r="1.8" style="animation-delay:1.48s,4.58s"/></svg>
+<p class="hero-caption" aria-live="polite"></p>
+</div>
 </section>
 
-<h2 id="how">How it works</h2>
-<ol class="steps">
-<li><h3>Save a memory</h3><p>A photo, a title and an emotion, plus a few lines if you like.</p></li>
-<li><h3>A star lights up</h3><p>Every memory lights a star in the constellation, even with a photo from another day. There are no deadlines.</p></li>
-<li><h3>The figure is complete</h3><p>When every star is lit, the constellation joins your Milky Way. Pick the next one and start a new album.</p></li>
-</ol>
-
-<h2>Inside Scia</h2>
-<ul class="features">
-<li><h3>Real stars</h3><p>Every figure uses the positions, brightness and colors of real stars, from public astronomical catalogs.</p></li>
-<li><h3>Legends</h3><p>Each constellation has a story in three chapters, unlocked as the figure lights up.</p></li>
-<li><h3>The letter of your memories</h3><p>Pick six memories: Scia reads what the photos show and writes what ties them together, on device with Apple Intelligence where available.</p></li>
-<li><h3>Albums and shared albums</h3><p>Albums have a constellation of their own. A shared album lights up together, with up to three people including you.</p></li>
-<li><h3>The real sky</h3><p>With Scia Stellare the map follows your phone: stars, planets, a telescope view of the Moon with your memories pinned on it, what to see tonight and the sky on the day of a memory.</p></li>
-<li><h3>The film of your memories</h3><p>Scia turns an album's photos into a film with its own music, to save, share or watch on TV with AirPlay.</p></li>
-<li><h3>Widgets, Siri and Shortcuts</h3><p>Your photos on the Home Screen and Lock Screen, even just one emotion, memories in Spotlight, and a new memory from the Share menu.</p></li>
-</ul>
-
-<h2>Free and Scia Stellare</h2>
-<div class="plans">
-<section class="plan"><h3>Free</h3><ul><li>Unlimited memories and albums</li><li>The small constellations</li><li>Complete legends, in three chapters</li><li>The real star behind every star you light</li><li>The film of your memories and widgets</li></ul></section>
-<section class="plan stellare"><h3><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.7 4.6 4.8.2-3.8 3 1.3 4.7L8 11.3l-4 2.7 1.3-4.7-3.8-3 4.8-.2z"/></svg>Scia Stellare</h3><ul><li>Shared albums, up to three people</li><li>Large constellations</li><li>The complete sky: map, telescope, “Tonight”</li><li>The letter of your memories and “Your year”</li><li>The film director with Apple Intelligence</li><li>Album themes and the names of every star</li></ul></section>
+<section class="band album" id="album" aria-labelledby="album-h">
+<div class="wrap">
+<div class="words">
+<h2 id="album-h">One album, one constellation</h2>
+<p>Give an album a name and choose its figure: Delphinus, Cassiopeia, Lyra. Then add memories whenever you like, old photos too. There are no deadlines and no streaks.</p><p>Each memory has an emotion, and its star takes that color. When a star lights up you learn its real name and how far away it is.</p><p>The legend of the constellation opens in three chapters: at the first star, halfway, and when the figure is full. Then it moves to your Milky Way and you choose the next one.</p>
 </div>
-<p class="muted">Scia Stellare is an optional subscription sold and managed by Apple. The price is shown in the app before purchase.</p>
+<div class="demo" data-root="">
+<h3>Try it: tap the emotion of a photo</h3>
+<div class="figures" role="group" aria-label="Choose a constellation"></div>
+<div class="stage"><canvas class="figure" aria-hidden="true"></canvas></div>
+<p class="said" role="status"></p>
+<div class="chips" role="group" aria-label="Emotion of the memory"><button type="button" class="chip e-joy" data-emotion="joy"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Joy</span></button><button type="button" class="chip e-love" data-emotion="love"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Love</span></button><button type="button" class="chip e-energy" data-emotion="energy"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Energy</span></button><button type="button" class="chip e-calm" data-emotion="calm"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Calm</span></button><button type="button" class="chip e-adventure" data-emotion="adventure"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Adventure</span></button><button type="button" class="chip e-melancholy" data-emotion="melancholy"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Melancholy</span></button><button type="button" class="chip e-mystery" data-emotion="mystery"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Mystery</span></button><button type="button" class="chip e-wonder" data-emotion="wonder"><canvas width="56" height="56" aria-hidden="true"></canvas><span>Wonder</span></button></div>
+<div class="chapters"><ol class="medals" aria-hidden="true"><li>I</li><li>II</li><li>III</li></ol><p class="chapter" aria-live="polite"></p></div>
+<button type="button" class="again" hidden>Start over</button>
+<noscript><p>Turn on JavaScript to try it here.</p></noscript>
+</div>
+</div>
+</section>
 
-<h2>Your memories stay yours</h2>
-<p>Scia has no servers, shows no ads and does not track you. Your memories stay on your iPhone and, if you choose, in your iCloud. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+<section class="band night" id="night" aria-labelledby="night-h">
+<div class="wrap">
+<div class="chart-box"><canvas class="chart" role="img" aria-label="Circular chart of the sky on the chosen date"></canvas><p class="chart-caption" aria-live="polite"></p></div>
+<div class="words">
+<h2 id="night-h">What was the sky like that night?</h2>
+<p>Pick a date you remember. The chart shows the whole sky at 10 pm on that day, with real stars from a public catalog and the Moon in its phase.</p><p>In the app every memory has its own sky: the moment of the photo, or that evening.</p>
+<div class="when">
+<label for="day">Date</label><input type="date" id="day" min="1950-01-01" max="2075-12-31">
+<div class="quick"><button type="button" data-day="today">Tonight</button><button type="button" data-day="08-10">Night of the shooting stars</button><button type="button" data-day="12-31">New Year's Eve</button></div>
+</div>
+</div>
+</div>
+</section>
 
-<section class="contact" aria-labelledby="contact-title">
-<div><h2 id="contact-title">Contact</h2><p>Questions, feedback or a problem with the app? Every message is read.</p></div>
-<a class="button primary" href="contact.html" data-mail="bW9jLmxpYW1nQHl2b2lnb3puYXZhZA=="><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Write an email</a>
+<section class="band full" aria-labelledby="full-h">
+<div class="wrap">
+<figure class="moon"><canvas width="640" height="640" role="img" aria-label="The Moon on the chosen date"></canvas><figcaption></figcaption></figure>
+<div class="words">
+<h2 id="full-h">In the app, the sky is all there</h2>
+<dl class="terms-list"><div><dt>Point your phone</dt><dd>The map follows you: tens of thousands of stars, the planets, the 88 constellations, with hills, sea or mountains on the horizon. Or lay the sky over the camera.</dd></div><div><dt>Get close to the Moon</dt><dd>Through the telescope it has its real craters, and you can pin a photo to the place you like. There are the planets too, Saturn's rings, Jupiter's moons and 24 pictures of nebulae and galaxies.</dd></div><div><dt>Tonight</dt><dd>What there is to see this evening, the phases, the meteor showers and the next eclipses.</dd></div></dl>
+<p class="muted">The complete sky is part of Scia Stellare.</p>
+</div>
+</div>
+</section>
+
+<section class="band more" aria-labelledby="more-h">
+<div class="wrap">
+<h2 id="more-h">What else your photos become</h2>
+<dl class="ledger"><div><dt>A letter</dt><dd>Pick six memories. Scia looks at what the photos show and writes what ties them together, on your iPhone with Apple Intelligence, where available.</dd></div><div><dt>A film</dt><dd>An album becomes a film with its own music, to save, share or watch on TV with AirPlay.</dd></div><div><dt>A shared album</dt><dd>Up to three people light the same constellation, each from their own iPhone.</dd></div><div><dt>Your year</dt><dd>At the end of the year, your memories as a short story to flip through.</dd></div><div><dt>On the Home Screen</dt><dd>Widgets with your photos, Siri and Shortcuts, memories in Spotlight and a new one from the Share menu.</dd></div><div><dt>Only yours</dt><dd>Face ID lock, backup to iCloud or to a file you keep.</dd></div></dl>
+</div>
+</section>
+
+<section class="band plans" id="plans" aria-labelledby="plans-h">
+<div class="wrap">
+<h2 id="plans-h">Free and Scia Stellare</h2>
+<table>
+<thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">Free</th><th scope="col" class="gold">Stellare</th></tr></thead>
+<tbody><tr><th scope="row">Unlimited memories and albums, every layout</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Small constellations, up to twelve stars</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Legends in three chapters</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">The real name of each star you light</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Films with style, pace, title and music</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Widgets, backup and lock</th><td><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr">Included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Large constellations, like Orion and Scorpius</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Names and data of all the stars</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">The complete sky: map, telescope, Tonight, camera</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">The letter and “Your year”</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">The film director with Apple Intelligence</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Shared albums</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr><tr><th scope="row">Themes for the app and the albums</th><td><span class="off" aria-hidden="true"></span><span class="sr">Not included</span></td><td><svg class="star-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 3.8l1.2 2.6 2.8.3-2.1 1.9.6 2.8L8 10l-2.5 1.4.6-2.8L4 6.7l2.8-.3z"/></svg><span class="sr">Included</span></td></tr></tbody>
+</table>
+<p class="muted">Scia Stellare is an optional subscription sold and managed by Apple. The price is shown in the app before you buy. The first two screens of “Your year” are free.</p>
+</div>
+</section>
+
+<section class="band end">
+<div class="wrap">
+<div><h2>Your photos stay with you</h2><p>Scia has no servers of its own, shows no ads and does not track you. Memories stay on your iPhone and, if you choose, in your iCloud. The details are in the <a href="privacy.html">privacy policy</a>.</p></div>
+<div><h2>Something wrong, or an idea?</h2><p>Write. Every message is read.</p><p><a class="button primary" href="contact.html" data-mail="bW9jLmxpYW1nQHl2b2lnb3puYXZhZA==">Write an email</a></p></div>
+</div>
 </section>
 </main>
-<footer><div class="in"><nav aria-label="Documents"><a href="index.html">Scia</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html">Acknowledgements</a><a href="contact.html">Contact</a></nav><span>© 2026 Scia</span></div></footer>
+<footer><div class="in"><nav aria-label="Scia"><a href="index.html">Scia</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy</a><a href="credits.html">Acknowledgements</a><a href="contact.html">Contact</a></nav><span>Stars: HYG database, CC BY-SA 4.0. Lines: d3-celestial. Moon: NASA. © 2026 Scia</span></div></footer>
 </body>
 </html>

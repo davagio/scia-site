@@ -1,4 +1,4 @@
-// Sito di Scia: lingua e cielo di fondo. Nessun tracciamento, nessuna richiesta esterna.
+// Sito di Scia: assistenza e pagine dei documenti (la home sta in home.js). Nessun tracciamento, nessuna richiesta esterna.
 (function () {
   var root = document.documentElement;
   // Lingua: si parte sempre dalla pagina aperta (l'inglese alla radice); si cambia con EN / IT in alto a destra.
@@ -13,7 +13,7 @@
     });
   });
 
-  // ——— Movimento della home (solo con il movimento attivo; senza script o con «Riduci movimento» resta tutto fermo e visibile). ———
+  // ——— Pagine dei documenti: con «Riduci movimento» o senza script resta tutto fermo e visibile. ———
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm) root.classList.add('motion');
   var italian = root.lang === 'it';
@@ -38,134 +38,6 @@
     return '#ffb27a';
   }
 
-  // La demo: una stella al giorno, poi la figura completa va nella Via Lattea e ne comincia un'altra.
-  function heroDemo() {
-    var svg = document.querySelector('.hero-figure');
-    if (!svg || calm) return;
-    var figure = document.createElement('figure');
-    figure.className = 'hero-demo';
-    svg.parentNode.insertBefore(figure, svg);
-    figure.appendChild(svg);
-    var caption = document.createElement('figcaption');
-    caption.setAttribute('aria-live', 'off');
-    caption.innerHTML = '<span class="demo-name"></span><span class="demo-count"></span><span class="demo-bar"><i></i></span>';
-    figure.appendChild(caption);
-    var nameNode = caption.querySelector('.demo-name');
-    var countNode = caption.querySelector('.demo-count');
-    var bar = caption.querySelector('.demo-bar i');
-    svg.querySelector('title').textContent = italian ? 'Costellazioni vere che si accendono una stella al giorno' : 'Real constellations lighting up one star a day';
-
-    var index = 0, timers = [];
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-
-    function show() {
-      var data = FIGURES[index % FIGURES.length];
-      while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
-      var group = el('g', { 'class': 'demo-group' }, svg);
-      // Spazio 10–90 come nell'app: la figura sta al centro, non deformata.
-      function px(v) { return 10 + v * 80; }
-      data.f.forEach(function (s) {
-        el('circle', { 'class': 'field', cx: px(s[0]), cy: px(s[1]), r: Math.max(.35, 1.1 - s[2] * .16) }, group);
-      });
-      var lines = data.l.map(function (pair) {
-        var a = data.s[pair[0]], b = data.s[pair[1]];
-        var line = el('line', { 'class': 'demo-link', x1: px(a[0]), y1: px(a[1]), x2: px(b[0]), y2: px(b[1]), pathLength: 1 }, group);
-        return { a: pair[0], b: pair[1], node: line };
-      });
-      var stars = data.s.map(function (s) {
-        var r = Math.max(1, 2.8 - s[2] * .38);
-        var g = el('g', { 'class': 'demo-star', transform: 'translate(' + px(s[0]) + ' ' + px(s[1]) + ')' }, group);
-        el('circle', { 'class': 'off', r: .7 }, g);
-        el('circle', { 'class': 'ring', r: r }, g);
-        el('circle', { 'class': 'on', r: r, fill: starColor(s[3]) }, g);
-        return g;
-      });
-      var total = data.o.length;
-      nameNode.textContent = italian ? data.it : data.en;
-      var lit = {};
-      function count(n) {
-        countNode.textContent = italian ? n + ' di ' + total + ' stelle' : n + ' of ' + total + ' stars';
-        bar.style.transform = 'scaleX(' + n / total + ')';
-      }
-      count(0);
-      var step = Math.max(520, Math.min(900, 5200 / total));
-      data.o.forEach(function (i, n) {
-        later(function () {
-          lit[i] = true;
-          stars[i].classList.add('lit');
-          lines.forEach(function (line) {
-            if ((line.a === i && lit[line.b]) || (line.b === i && lit[line.a])) line.node.classList.add('drawn');
-          });
-          count(n + 1);
-        }, 700 + n * step);
-      });
-      var done = 700 + total * step;
-      later(function () { group.classList.add('complete'); }, done + 200);
-      later(function () { group.classList.add('leaving'); }, done + 2600);
-      later(function () { index++; show(); }, done + 3500);
-    }
-
-    // Si ferma fuori schermo o con la pagina nascosta, riparte dalla figura successiva.
-    var running = false;
-    function start() { if (running) return; running = true; show(); }
-    function stop() { running = false; timers.forEach(clearTimeout); timers = []; }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries[0].isIntersecting && !document.hidden ? start() : stop();
-      }).observe(figure);
-    } else start();
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-  }
-
-  // Disegni animati dei tre passi: la foto, la stella che si accende, la figura completa.
-  var STEP_ART = [
-    '<svg viewBox="0 0 160 96" class="art art-photo" aria-hidden="true"><g class="card"><rect x="58" y="14" width="44" height="56" rx="5"/><rect class="pic" x="62" y="18" width="36" height="36" rx="3"/><path class="hill" d="M62 48l11-11 8 7 6-5 11 10v5H62z"/><circle class="sun" cx="88" cy="27" r="4"/><rect class="txt" x="62" y="59" width="22" height="3" rx="1.5"/></g><circle class="mood" cx="100" cy="16" r="6"/><path class="flash" d="M80 6v-4M96 9l3-3M64 9l-3-3"/></svg>',
-    '<svg viewBox="0 0 160 96" class="art art-star" aria-hidden="true"><circle class="field" cx="34" cy="30" r="1"/><circle class="field" cx="120" cy="22" r="1.2"/><circle class="field" cx="132" cy="70" r=".9"/><circle class="field" cx="26" cy="74" r="1.1"/><circle class="wave w1" cx="80" cy="48" r="10"/><circle class="wave w2" cx="80" cy="48" r="10"/><path class="rays" d="M80 30v-8M80 66v8M62 48h-8M98 48h8"/><circle class="core" cx="80" cy="48" r="5"/></svg>',
-    '<svg viewBox="0 0 160 96" class="art art-figure" aria-hidden="true"><g class="fig"><path class="trail" pathLength="1" d="M28 34L54 70L80 42L106 72L132 24"/><circle cx="28" cy="34" r="3"/><circle cx="54" cy="70" r="3.6"/><circle cx="80" cy="42" r="3.3"/><circle cx="106" cy="72" r="3.4"/><circle cx="132" cy="24" r="2.8"/></g></svg>'
-  ];
-
-  // Icone delle funzioni, a tratto, che si disegnano quando compaiono.
-  var FEATURE_ICONS = [
-    '<path d="M12 3l2.2 5.6 6 .4-4.6 3.8 1.5 5.9L12 15.5 6.9 18.7l1.5-5.9L3.8 9l6-.4z"/>',
-    '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
-    '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/>',
-    '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
-    '<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M6.5 5h11M9 2.5h6"/>',
-    '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'
-  ];
-
-  function decorate() {
-    document.querySelectorAll('.steps li').forEach(function (li, i) {
-      if (STEP_ART[i]) li.insertAdjacentHTML('afterbegin', STEP_ART[i]);
-    });
-    document.querySelectorAll('.features li').forEach(function (li, i) {
-      if (FEATURE_ICONS[i]) li.insertAdjacentHTML('afterbegin', '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + FEATURE_ICONS[i] + '</svg>');
-      li.querySelectorAll('.icon path, .icon rect').forEach(function (p) { p.setAttribute('pathLength', '1'); });
-    });
-  }
-
-  // Comparsa allo scorrere: ogni gruppo una volta sola, gli elementi vicini uno dopo l'altro.
-  function reveal() {
-    if (calm || !('IntersectionObserver' in window)) return;
-    var targets = document.querySelectorAll('main h2, .steps li, .features li, .plan, .contact, main > p, .prose > *');
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('seen');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
-    targets.forEach(function (node) {
-      if (node.closest('.hero') || node.matches('h1, .lead, .date, .page-figure')) return;
-      var siblings = node.parentNode.children, n = Array.prototype.indexOf.call(siblings, node);
-      if (node.matches('.steps li, .features li, .plan')) node.style.setProperty('--d', (n % 3) * 110 + 'ms');
-      node.classList.add('reveal');
-      observer.observe(node);
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () { decorate(); heroDemo(); reveal(); });
-
   // ——— Pagine dei documenti: una costellazione accanto al titolo, il filo di lettura con una stella per sezione. ———
   var PAGE_FIGURE = { terms: 1, privacy: 0, credits: 3, contact: 4 };
 
@@ -180,12 +52,13 @@
     data.f.forEach(function (s) { el('circle', { 'class': 'field', cx: px(s[0]), cy: px(s[1]), r: Math.max(.5, 1.4 - s[2] * .18) }, svg); });
     data.l.forEach(function (pair, n) {
       var a = data.s[pair[0]], b = data.s[pair[1]];
-      el('line', { x1: px(a[0]), y1: px(a[1]), x2: px(b[0]), y2: px(b[1]), pathLength: 1, style: 'animation-delay:' + (.5 + n * .22) + 's' }, svg);
+      // Il ritardo si dà da script: l'attributo style è vietato dalla Content-Security-Policy.
+      el('line', { x1: px(a[0]), y1: px(a[1]), x2: px(b[0]), y2: px(b[1]), pathLength: 1 }, svg).style.animationDelay = (.5 + n * .22) + 's';
     });
     data.o.forEach(function (i, n) {
       var s = data.s[i];
-      el('circle', { 'class': 'star', cx: px(s[0]), cy: px(s[1]), r: Math.max(1.4, 3.4 - s[2] * .45), fill: starColor(s[3]),
-                     style: 'animation-delay:' + (.35 + n * .22) + 's,' + (1.6 + n * .5) + 's' }, svg);
+      el('circle', { 'class': 'star', cx: px(s[0]), cy: px(s[1]), r: Math.max(1.4, 3.4 - s[2] * .45), fill: starColor(s[3]) }, svg)
+        .style.animationDelay = (.35 + n * .22) + 's,' + (1.6 + n * .5) + 's';
     });
     main.insertBefore(svg, main.firstChild);
   }
