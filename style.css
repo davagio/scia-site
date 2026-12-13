@@ -214,7 +214,10 @@ body.home { background: var(--bg); }
 .map { height: 100%; border-radius: 44px; }
 
 /* La Luna */
-.moon-figure, .letter-figure { min-width: 0; }
+.moon-figure, .letter-figure { min-width: 0; margin: 0; }
+.pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; align-items: center; margin-top: 40px; }
+.pins figcaption { margin-top: 8px; text-align: center; color: var(--muted); font-size: .92rem; }
+.saturn { aspect-ratio: 1; max-width: 640px; margin: 0 auto; }
 .luna { aspect-ratio: 1; max-width: 640px; margin: 0 auto; }
 .moon-band .words, .relive .terms-list { align-self: center; }
 
@@ -246,7 +249,7 @@ body.home { background: var(--bg); }
 
 @media (max-width: 900px) {
   .split, .split.reverse { grid-template-columns: minmax(0, 1fr); }
-  .moon-band .words { order: -1; }
+  .pins { grid-template-columns: minmax(0, 1fr); }
   .story-body { display: block; }
   .story-figure { top: 0; z-index: 2; height: 62svh; min-height: 420px; border-radius: 0 0 26px 26px; margin: 0 calc(-1 * var(--edge)); }
   .steps { padding-bottom: 8svh; }

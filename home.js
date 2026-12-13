@@ -840,6 +840,69 @@
     animate(canvas, draw, 33, function () { if (globe) since = performance.now(); });
   }
 
+  // ——— Saturno coi ricordi in orbita, come al telescopio dell'app ———
+  function saturn() {
+    var canvas = document.querySelector('canvas.saturn');
+    if (!canvas) return;
+    var KINDS = ['cake', 'sea', 'peak'];
+
+    function draw(now) {
+      var f = fit(canvas), ctx = f.ctx, w = f.width, cx = w / 2, cy = f.height / 2;
+      var R = w * .2, tilt = -.2, t = still() ? 4200 : now;
+      var photo = w * .17, across = Math.min(R * 2.75, w / 2 - photo / 2 - 4), down = across * .36;
+      var photos = KINDS.map(function (kind, i) {
+        var angle = t / 7000 + i * Math.PI * 2 / 3, x = Math.cos(angle) * across, y = Math.sin(angle) * down;
+        return { kind: kind, depth: Math.sin(angle), x: cx + x * Math.cos(tilt) - y * Math.sin(tilt), y: cy + x * Math.sin(tilt) + y * Math.cos(tilt) };
+      });
+      // Quelle dietro si disegnano prima del pianeta, così ne restano coperte.
+      function orbit(front) {
+        photos.forEach(function (p) {
+          if ((p.depth > 0) !== front) return;
+          var size = photo * (.8 + .2 * (p.depth + 1) / 2);
+          ctx.globalAlpha = .7 + .3 * (p.depth + 1) / 2;
+          print(ctx, p.kind, p.x, p.y, size, size * .76, (p.depth - .2) * .08);
+          ctx.globalAlpha = 1;
+        });
+      }
+      function rings(front) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+        for (var r = 1.3; r <= 2.3; r += .035) {
+          // La divisione di Cassini: un vuoto scuro tra i due anelli grandi.
+          if (r > 1.93 && r < 2.03) continue;
+          ctx.strokeStyle = 'rgba(228,208,170,' + (.22 + .3 * Math.abs(Math.sin(r * 23))) + ')';
+          ctx.lineWidth = R * .03;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, R * r, R * r * .34, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      glow(ctx, cx, cy, R * 2.2, '214,190,150', .12);
+      orbit(false);
+      rings(false);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+      ['#cdb489', '#e6d2a6', '#c9a877', '#efdfb8', '#d8bd8d', '#f2e4c0', '#cfae7c', '#e4cd9d', '#b99a70'].forEach(function (color, i) {
+        ctx.fillStyle = color;
+        ctx.fillRect(-R * 1.3, -R * 1.3 + i * R * .29, R * 2.6, R * .31);
+      });
+      // La luce arriva da destra: il lato opposto resta in ombra.
+      var shade = ctx.createRadialGradient(R * .45, -R * .35, R * .2, 0, 0, R * 1.35);
+      shade.addColorStop(0, 'rgba(10,8,25,0)');
+      shade.addColorStop(1, 'rgba(10,8,25,.82)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(-R * 1.3, -R * 1.3, R * 2.6, R * 2.6);
+      ctx.restore();
+      rings(true);
+      orbit(true);
+    }
+    animate(canvas, draw, 33);
+  }
+
   // ——— Le due grandezze di figura: piccola gratis, grande con Stellare ———
   function sizes(data) {
     document.querySelectorAll('canvas.size').forEach(function (canvas) {
@@ -908,6 +971,7 @@
   }
 
   moon();
+  saturn();
   letter();
   fetch(base + 'sky-data.json?v=3').then(function (r) { return r.json(); }).then(function (data) {
     horizon(data);
