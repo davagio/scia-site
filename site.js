@@ -1,6 +1,7 @@
 // Sito di Scia: assistenza e pagine dei documenti (la home sta in home.js). Nessun tracciamento, nessuna richiesta esterna.
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   // Lingua: si parte sempre dalla pagina aperta (l'inglese alla radice); si cambia con EN / IT in alto a destra.
 
   // L'indirizzo dell'assistenza non sta scritto nella pagina: il pulsante lo compone solo nel browser.
